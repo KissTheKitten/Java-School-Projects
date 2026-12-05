@@ -1,0 +1,83 @@
+Monthly Budget Tracker README
+Table of Contents
+1. Project Overview
+2. Key Features
+3. Prerequisites & Setup
+4. Sample Console Output
+5. Input Validation & Known Edge Cases
+6. Future Enhancements
+
+
+1. Project Overview
+The Monthly Budget Tracker is a C# console application designed to help users plan and evaluate their monthly personal finances. The program collects monthly income, six recurring expense categories, and a desired monthly savings target, then computes total financial allocations, remaining disposable balance, and automated budget health recommendations.
+This project demonstrates core introductory C# programming concepts, including:
+- Modular method design and parameter passing
+- Input validation using while loops and double.TryParse
+- Iteration control with do-while loops
+- Conditional branching, nested conditionals, and logical operators
+- Formatted string interpolation (`$"{value:F2}"`)
+
+
+2. Key Features
+Validated User Input: Rejects non-numeric entries and negative dollar amounts and re-prompts until valid input is provided.
+Category-Based Expense Tracking: Tracks six different expense categories and a dedicated monthly savings goal.
+Automated Calculations: Computes total monthly exoenses and net remaining balance.
+Formatted Financial Summary: Displays an aligned, two-decimal currency breakdown in the console.
+Rule-Based Financial Analysis: Calculates the percentage of income allocated and outputs feedback on budget surplus, deficit, and high-allocation thresholds.
+Multi-Session Execution: Supports running multiple consecutive budget analyses in a single execution.
+
+ 3. Prerequisites & Setup
+Requirements
+- [.NET SDK](https://dotnet.microsoft.com/download)
+- Any C#-compatible IDE or editor (Visual Studio)
+Running the Application
+1.	Create a new console project or open your existing project directory
+2.	Replace the contents of Program.cs with the MonthlyBudgetTracker source code.
+3.	Compile and run the program:
+
+
+4. Sample Console Output
+=====================================
+      MONTHLY BUDGET TRACKER
+=====================================
+
+Enter your total monthly income: $4500
+Enter your monthly Rent/Mortgage: $1600
+Enter your monthly Car Payment: $350
+Enter your monthly Phone Bill: $80
+Enter your monthly Groceries: $450
+Enter your monthly Utilities: $170
+Enter your monthly Entertainment: $200
+Enter your monthly Desired Monthly Savings: $500
+
+=====================================
+          BUDGET SUMMARY
+=====================================
+Monthly Income:          $4500.00
+Rent/Mortgage:           $1600.00
+Car Payment:             $350.00
+Phone Bill:              $80.00
+Groceries:               $450.00
+Utilities:               $170.00
+Entertainment:           $200.00
+Savings Goal:            $500.00
+-------------------------------------
+Total Expenses:          $3350.00
+Remaining Balance:       $1150.00
+
+FINANCIAL ANALYSIS
+------------------
+Income Allocated: 74.4%
+Excellent! Your budget leaves significant money available.
+
+Would you like to analyze another budget? (Y/N): N
+
+Thank you for using the Monthly Budget Tracker!
+
+5. Input Validation & Known Edge Cases
+Negative & Non-Numeric Inputs: GetValidDollarAmount safely handles values using double.TryParse and < 0 to check input.
+Case-Insensitive Continuation: Main helps format input using .Trim().ToUpper() so both lowercase (y/n) and uppercase (Y/N) inputs work consistently.
+Zero-Income Division: Entering $0 for monthlyIncome causes (totalExpenses / monthlyIncome) * 100 to evaluate to NaN or Infinity under IEEE 754 floating-point rules. Guarding against monthlyIncome == 0 is recommended for production use.
+6. Future Enhancements
+•	Add a zero-income check in DisplayFinancialRecommendation before computing spendingPercentage.
+•	Allow users to add custom expense categories dynamically using a List
