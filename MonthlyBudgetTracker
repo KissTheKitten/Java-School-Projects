@@ -1,0 +1,226 @@
+using System;
+
+namespace MonthlyBudgetTracker
+
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            string analyzeAnotherBudget;
+            do
+            {
+                Console.Clear();
+                DisplayWelcomeMessage();
+                // Collect user income
+                double monthlyIncome = GetMonthlyIncome();
+                // Collect user expenses
+                double monthlyRentExpense = GetExpenseAmount("Rent/Mortgage");
+                double monthlyCarExpense = GetExpenseAmount("Car Payment");
+                double monthlyPhoneExpense = GetExpenseAmount("Phone Bill");
+                double monthlyGroceryExpense = GetExpenseAmount("Groceries");
+                double monthlyUtilityExpense = GetExpenseAmount("Utilities");
+                double monthlyEntertainmentExpense = GetExpenseAmount("Entertainment");
+                // Collect savings goal
+                double monthlySavingsGoal = GetExpenseAmount("Desired Monthly Savings");
+                // Calculate totals
+                double totalMonthlyExpenses = CalculateTotalExpenses(
+                    monthlyRentExpense,
+                    monthlyCarExpense,
+                    monthlyPhoneExpense,
+                    monthlyGroceryExpense,
+                    monthlyUtilityExpense,
+                    monthlyEntertainmentExpense,
+                    monthlySavingsGoal);
+
+                // Calculate remaining balance
+                double remainingMonthlyBalance =
+                    CalculateRemainingBalance(
+                        monthlyIncome,
+                        totalMonthlyExpenses);
+
+
+                // Display results
+                DisplayBudgetSummary(
+                    monthlyIncome,
+                    monthlyRentExpense,
+                    monthlyCarExpense,
+                    monthlyPhoneExpense,
+                    monthlyGroceryExpense,
+                    monthlyUtilityExpense,
+                    monthlyEntertainmentExpense,
+                    monthlySavingsGoal,
+                    totalMonthlyExpenses,
+                    remainingMonthlyBalance);
+
+
+                DisplayFinancialRecommendation(
+                    monthlyIncome,
+                    totalMonthlyExpenses,
+                    remainingMonthlyBalance);
+
+                // Ask user if they want to analyze another budget
+                Console.WriteLine();
+                Console.Write("Would you like to analyze another budget? (Y/N): ");
+                analyzeAnotherBudget = Console.ReadLine().Trim().ToUpper();
+
+                while (analyzeAnotherBudget != "Y" &&
+                       analyzeAnotherBudget != "N")
+                {
+                    Console.Write("Invalid input. Please enter Y or N: ");
+                    analyzeAnotherBudget = Console.ReadLine().Trim().ToUpper();
+                }
+            } while (analyzeAnotherBudget == "Y");
+            Console.WriteLine();
+            Console.WriteLine("Thank you for using the Monthly Budget Tracker!");
+        }
+
+        // Displays the program title and purpose.
+        static void DisplayWelcomeMessage()
+        {
+            Console.WriteLine("=====================================");
+            Console.WriteLine("      MONTHLY BUDGET TRACKER");
+            Console.WriteLine("=====================================");
+            Console.WriteLine();
+        }
+
+        // Obtains and validates the user's monthly income.
+        static double GetMonthlyIncome()
+        {
+            return GetValidDollarAmount(
+                "Enter your total monthly income: $");
+        }
+
+        // Obtains and validates an expense category amount.
+        static double GetExpenseAmount(string expenseCategory)
+        {
+            return GetValidDollarAmount(
+                $"Enter your monthly {expenseCategory}: $");
+        }
+
+        // Ensures input is a number >= 0.
+        static double GetValidDollarAmount(string prompt)
+        {
+            double dollarAmount;
+            string userInput;
+            Console.Write(prompt);
+            userInput = Console.ReadLine();
+            while (!double.TryParse(userInput, out dollarAmount)
+                   || dollarAmount < 0)
+            {
+                Console.WriteLine();
+                Console.WriteLine("Invalid input.");
+                Console.WriteLine(
+                    "Please enter a numeric value greater than or equal to 0.");
+                Console.Write(prompt);
+                userInput = Console.ReadLine();
+            }
+            return dollarAmount;
+        }
+        // Calculates the total monthly expenses.
+        static double CalculateTotalExpenses(
+            double rentExpense,
+            double carExpense,
+            double phoneExpense,
+            double groceryExpense,
+            double utilityExpense,
+            double entertainmentExpense,
+            double savingsGoal)
+        {
+            return rentExpense +
+                   carExpense +
+                   phoneExpense +
+                   groceryExpense +
+                   utilityExpense +
+                   entertainmentExpense +
+                   savingsGoal;
+        }
+        // Calculates remaining balance after expenses.
+        static double CalculateRemainingBalance(
+            double income,
+            double totalExpenses)
+        {
+            return income - totalExpenses;
+        }
+
+        // Displays a complete budget summary.
+        static void DisplayBudgetSummary(
+            double monthlyIncome,
+            double rentExpense,
+            double carExpense,
+            double phoneExpense,
+            double groceryExpense,
+            double utilityExpense,
+            double entertainmentExpense,
+            double savingsGoal,
+            double totalExpenses,
+            double remainingBalance)
+        {
+            Console.WriteLine();
+            Console.WriteLine("=====================================");
+            Console.WriteLine("          BUDGET SUMMARY");
+            Console.WriteLine("=====================================");
+            Console.WriteLine($"Monthly Income:          ${monthlyIncome:F2}");
+            Console.WriteLine($"Rent/Mortgage:           ${rentExpense:F2}");
+            Console.WriteLine($"Car Payment:             ${carExpense:F2}");
+            Console.WriteLine($"Phone Bill:              ${phoneExpense:F2}");
+            Console.WriteLine($"Groceries:               ${groceryExpense:F2}");
+            Console.WriteLine($"Utilities:               ${utilityExpense:F2}");
+            Console.WriteLine($"Entertainment:           ${entertainmentExpense:F2}");
+            Console.WriteLine($"Savings Goal:            ${savingsGoal:F2}");
+            Console.WriteLine("-------------------------------------");
+
+            Console.WriteLine($"Total Expenses:          ${totalExpenses:F2}");
+            Console.WriteLine($"Remaining Balance:       ${remainingBalance:F2}");
+        }
+        // Evaluates budget health and provides recommendations.
+        // Demonstrates nested conditions and logical operators.
+        static void DisplayFinancialRecommendation(
+            double monthlyIncome,
+            double totalExpenses,
+            double remainingBalance)
+        {
+            double spendingPercentage =
+                (totalExpenses / monthlyIncome) * 100;
+            Console.WriteLine();
+            Console.WriteLine("FINANCIAL ANALYSIS");
+            Console.WriteLine("------------------");
+            Console.WriteLine(
+                $"Income Allocated: {spendingPercentage:F1}%");
+
+            // Primary decision structure
+            if (remainingBalance > 0)
+            {
+                // Nested condition
+                if (remainingBalance >= 1000)
+                {
+                    Console.WriteLine(
+                        "Excellent! Your budget leaves significant money available.");
+                }
+                else
+                {
+                    Console.WriteLine(
+                        "Good! Your budget remains positive.");
+                }
+            }
+            else
+            {
+                Console.WriteLine(
+                    "Warning: Your expenses exceed your income.");
+            }
+
+            // Logical operator example
+            if (spendingPercentage >= 80 &&
+                spendingPercentage <= 100)
+            {
+                Console.WriteLine(
+                    "Caution: A high percentage of income is allocated.");
+            }
+            else if (spendingPercentage > 100)
+            {
+                Console.WriteLine(
+                    "Your budget currently exceeds your available income.");
+            }
+        }
+    }
+}
