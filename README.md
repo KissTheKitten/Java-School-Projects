@@ -29,17 +29,6 @@ This repository contains projects completed during my programming coursework and
 - Exception Handling
 - File Processing
 
-## Repository Structure
-
-```text
-java-school-projects/
-│
-├── Project-1/
-├── Project-2/
-├── Project-3/
-└── Project-4/
-```
-
 ## Goal
 
 The goal of this repository is to showcase my progress as I continue developing technical skills and building a professional portfolio.
